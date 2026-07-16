@@ -17,3 +17,27 @@ const PORT = process.env.PORT;
 const server = app.listen(PORT || 3000, () => {
     console.log("Server is running on port 3000");
 });
+
+// Hanldes unhandles promise rejections (e.g., database connection errors)
+process.on("unhandledRejection", (err) => {
+    server.close(async () => {
+        await disconnectDb();
+        process.exit(1);
+    });
+});
+
+// Handle uncaught exception
+process.on("uncaughtException", async (err) => {
+    console.error("Uncaught Exception", err);
+    await disconnectDb();
+    process.exit(1);
+});
+
+// Gracefull shutdown
+process.on("SIGTERM", async () => {
+    console.log("SIGTERM received, shutting donw gracefully");
+    server.close(async () => {
+        await disconnectDb();
+        process.exit(0);
+    });
+});
