@@ -1,0 +1,22 @@
+{
+  "name": "multer",
+  "version": "1.0.0",
+  "description": "Learning multer",
+  "license": "ISC",
+  "author": "chatok-junior",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "express": "^5.2.1",
+    "multer": "^2.2.0",
+    "prisma": "^6.19.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
